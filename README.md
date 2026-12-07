@@ -5,7 +5,7 @@ built in Blender: every room holds a chapter of my résumé, and you scroll, cli
 
 **Designer · Engineering student · IoT & embedded systems enthusiast**
 
-![The castle front](public/img/castle_hero.jpg)
+Designer and developer. I create brand visuals and motion in Photoshop, Illustrator, Figma and Blender, build full-stack web apps with React and Node.js, train machine-learning models in Python, and tinker with IoT and embedded systems.
 
 ## The walk-through
 
