@@ -14,7 +14,6 @@ Designer and developer. I create brand visuals and motion in Photoshop, Illustra
 | 01 | Castle Gate | The entry: click the great doors to open them |
 | 02 | Entrance Hall | Who I am |
 | 03 | Great Hall | Work experience, five banners for five crafts |
-| — | Branding Chamber | A passage on the way to the next room |
 | 04 | Apprentice's Chamber | Internships, plus project scrolls that unfold to show live websites |
 | 05 | Arcane Library | Selected projects; the tour climbs to the **Upper Gallery**, where graphic-design scrolls unroll |
 | 06 | Portrait Gallery | Education, and photographs that each open a memory |
