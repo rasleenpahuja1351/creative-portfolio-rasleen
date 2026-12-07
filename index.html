@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rasleen Pahuja · Castle Portfolio</title>
+  <meta name="description" content="The castle portfolio of Rasleen Pahuja: designer, engineering student and IoT & embedded systems enthusiast. Walk the castle, room by room." />
+  <meta name="theme-color" content="#070d1a" />
+  <link rel="icon" href="/img/bolt.svg" type="image/svg+xml" />
+  <link rel="preload" href="/img/castle_hero.jpg" as="image" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body class="mode-site">
+
+<!-- ============================================================ SITE (front page + portfolio) -->
+<div id="site">
+
+  <!-- ---------------------------------------------------------- HOME · PLATFORM 01 · THE ARRIVAL -->
+  <section id="home" class="hero" aria-label="Home">
+    <div class="hero-frame">
+      <div class="hero-castle" aria-hidden="true"><img src="/img/castle_hero.jpg" alt="" /></div>
+      <canvas class="hero-stars" aria-hidden="true"></canvas>
+      <div class="hero-dim" aria-hidden="true"></div>
+      <div class="hero-leftshade" aria-hidden="true"></div>
+      <div class="hero-bottomfade" aria-hidden="true"></div>
+      <img class="hero-torn" src="/img/torn_edge.svg" alt="" aria-hidden="true" />
+      <img class="hero-spire" src="/img/spire.png" alt="" aria-hidden="true" />
+
+      <header class="hero-head">
+        <a class="hero-brand" href="#home" data-nav="home">
+          <span class="hb-first">RASLEEN</span><img class="hb-bolt" src="/img/bolt.svg" alt="" /><span class="hb-second">PAHUJA</span>
+        </a>
+        <p class="hero-sub">GRIMOIRE OF DESIGN, CODE &amp; EMBEDDED MAGIC</p>
+        <div class="hero-tagline">
+          <span class="rule"></span>
+          <p>Welcome to the portfolio of Rasleen Pahuja · Designer,<br />Engineering Student &amp; IoT Enthusiast</p>
+          <span class="rule"></span>
+        </div>
+      </header>
+
+      <nav class="hero-nav" aria-label="Main">
+        <a href="#tour" class="active" data-nav="tour"><i class="dot"></i>BEGIN THE JOURNEY</a>
+        <a href="#about" data-nav="about">ABOUT</a>
+        <a href="#projects" data-nav="projects">PROJECTS</a>
+        <a href="#skills" data-nav="skills">SKILLS</a>
+        <a href="#experience" data-nav="experience">EXPERIENCE</a>
+        <a href="#contact" data-nav="contact">CONTACT</a>
+        <button class="ambience" type="button" data-ambience aria-pressed="true"><img src="/img/music_note.svg" alt="" /> AMBIENCE: <b>ON</b></button>
+        <button class="dispatch" type="button" data-dispatch>DISPATCH OWL</button>
+      </nav>
+
+      <div class="hero-script" aria-hidden="true">
+        <span class="script">Portfolio</span>
+        <span class="script-rule"></span>
+        <span class="edition">ARCHIVAL EDITION · MMXXVI</span>
+      </div>
+
+      <div class="hero-copy">
+        <span class="chip"><i></i>PLATFORM 01 · THE ARRIVAL</span>
+        <h1 class="hero-name">
+          <img class="name-first" src="/img/name_rasleen.png" alt="Rasleen" />
+          <span class="name-second">PAHUJA</span>
+        </h1>
+        <div class="roles">
+          <span>DESIGNER &amp;<br />BRAND BUILDER</span>
+          <img src="/img/role_divider.svg" alt="" />
+          <span>ENGINEER OF IOT &amp;<br />EMBEDDED SYSTEMS</span>
+        </div>
+        <blockquote class="hero-quote">“I design visual stories and build with code — from campaign creatives to IoT and the web — so every scroll feels like stepping across the threshold of another world.”</blockquote>
+        <div class="hero-cta">
+          <button class="btn-gold" type="button" data-enter>ENTER THE CASTLE</button>
+          <a class="btn-ghost" href="#about" data-nav="about">ENTER THE HALL</a>
+        </div>
+      </div>
+      <p class="enter-hint" data-enter-hint>Press <kbd>Enter ↵</kbd> to let the magic begin</p>
+      <p class="castle-status" data-castle-status aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- sticky compact nav (appears once the hero is passed) -->
+  <nav class="site-nav" aria-label="Sections">
+    <a class="sn-brand" href="#home" data-nav="home"><span class="crest">R</span><span>RASLEEN <img src="/img/bolt.svg" alt="" /> PAHUJA</span></a>
+    <div class="sn-links">
+      <a href="#about" data-nav="about">ABOUT</a>
+      <a href="#projects" data-nav="projects">PROJECTS</a>
+      <a href="#skills" data-nav="skills">SKILLS</a>
+      <a href="#experience" data-nav="experience">EXPERIENCE</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </div>
+    <button class="sn-tour" type="button" data-enter>ENTER THE CASTLE</button>
+  </nav>
+
+  <main>
+    <!-- -------------------------------------------------------- CHAMBER 01 · THE GREAT HALL -->
+    <section id="about" class="chamber">
+      <div class="ch-head reveal">
+        <div><span class="eyebrow">CHAMBER 01</span><h2>THE GREAT HALL</h2></div>
+        <span class="ch-sub">— About Me</span>
+        <span class="ch-right eyebrow">THE HUB OF THE CASTLE</span>
+      </div>
+      <div class="about-grid">
+        <div class="portrait-arch reveal" aria-hidden="true">
+          <div class="arch-inner">
+            <img src="/img/crest_gold.png" alt="" />
+            <span>R · P</span>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <h3>Bridging the boundary between <b>DESIGN</b> and <b>ENGINEERING</b>, campaign and circuit.</h3>
+          <p>Engineering student working across design and technology, with a keen interest in embedded systems, microcontrollers and IoT. I create visual content and campaigns for student organizations and build with Python, machine learning and the MERN stack. Adaptable, collaborative and a fast learner.</p>
+          <div class="pillars">
+            <article><header><i>Aa</i>DESIGN</header><p>Posters, social creatives and campaigns for IIC, FAPS, Saturnalia and Helix.</p></article>
+            <article><header><i>&lt;/&gt;</i>TECHNOLOGY</header><p>Python, machine learning and the MERN stack; IoT and embedded systems.</p></article>
+            <article><header><i>◆</i>LEADERSHIP</header><p>Media &amp; Creativity Head of the Institution's Innovation Council.</p></article>
+          </div>
+          <div class="stats">
+            <div><b data-count="4">0</b><span>PROJECTS</span></div>
+            <div><b data-count="5">0</b><span>DESIGN &amp; TECH ROLES</span></div>
+            <div><b data-count="2">0</b><span>INTERNSHIPS</span></div>
+          </div>
+          <a class="btn-outline" href="/resume.pdf" download="Rasleen_Pahuja_Resume.pdf" data-resume>DOWNLOAD RÉSUMÉ (PDF)</a>
+          <a class="btn-outline" href="/resume.docx" download="Rasleen_Pahuja_Resume.docx">WORD (.DOCX)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- CHAMBER 02 · ROOM OF REQUIREMENT -->
+    <section id="skills" class="chamber band">
+      <div class="ch-head centered reveal">
+        <span class="eyebrow">CHAMBER 02</span>
+        <h2>ROOM OF REQUIREMENT</h2>
+        <span class="ch-quote">“The chamber holds every tool the work requires.”</span>
+      </div>
+      <div class="req-grid">
+        <article class="frame-card reveal"><i class="ico">{ }</i><h4>PROGRAMMING</h4>
+          <ul class="pills"><li>Python</li><li>C</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></article>
+        <article class="frame-card reveal"><i class="ico">&lt;/&gt;</i><h4>WEB &amp; BACKEND</h4>
+          <ul class="pills"><li>React</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>MySQL</li><li>FastAPI</li><li>Streamlit</li></ul></article>
+        <article class="frame-card reveal"><i class="ico">ML</i><h4>ML &amp; AI</h4>
+          <ul class="pills"><li>TensorFlow / Keras</li><li>scikit-learn</li><li>NumPy</li><li>Pandas</li><li>Gemini API</li></ul></article>
+        <article class="frame-card reveal"><i class="ico">Aa</i><h4>TOOLS</h4>
+          <ul class="pills"><li>Git</li><li>GitHub</li><li>Vercel</li><li>Canva</li><li>Photoshop</li><li>Illustrator</li><li>Figma</li><li>DaVinci Resolve</li><li>Blender</li></ul></article>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="mq-track">
+      <span>DESIGN</span><i>✦</i><span>WEB DEV</span><i>✦</i><span>ANIMATION</span><i>✦</i><span>VIDEO EDITING</span><i>✦</i><span>AI/ML</span><i>✦</i><span>BRANDING</span><i>✦</i>
+      <span>DESIGN</span><i>✦</i><span>WEB DEV</span><i>✦</i><span>ANIMATION</span><i>✦</i><span>VIDEO EDITING</span><i>✦</i><span>AI/ML</span><i>✦</i><span>BRANDING</span><i>✦</i>
+    </div></div>
+
+    <!-- -------------------------------------------------------- CHAMBER 03 · THE ARCANE LIBRARY -->
+    <section id="projects" class="chamber">
+      <div class="ch-head reveal">
+        <div><span class="eyebrow">CHAMBER 03</span><h2>THE ARCANE LIBRARY</h2></div>
+        <span class="ch-sub">— Selected Works</span>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="on" data-filter="all" role="tab" aria-selected="true">ALL TOMES</button>
+          <button data-filter="ai" role="tab">AI / ML</button>
+          <button data-filter="web" role="tab">WEB</button>
+          <button data-filter="creative" role="tab">CREATIVE</button>
+          <button data-filter="internship" role="tab">INTERNSHIPS</button>
+        </div>
+      </div>
+      <div class="tomes">
+        <article class="frame-card tome reveal" data-tags="ai web">
+          <div class="tome-top"><span class="eyebrow">TOME I · NOV 2026</span><em class="badge green">DEPLOYED</em></div>
+          <h4>HAR MONITOR</h4>
+          <p>Human activity recognition for factory safety: classifies six worker activities from smartphone sensors to trigger line-safety responses. Dense NN vs 1D CNN vs Random Forest; the deployed model hit 93.5% test accuracy.</p>
+          <ul class="tags"><li>FastAPI</li><li>TensorFlow</li><li>Live dashboard</li><li>Vercel</li><li>Team of 5</li></ul>
+          <a class="grimoire" href="https://har-monitor.vercel.app" target="_blank" rel="noopener">OPEN THE LIVE DASHBOARD <span>→</span></a>
+        </article>
+        <article class="frame-card tome reveal" data-tags="ai">
+          <div class="tome-top"><span class="eyebrow">TOME II · AUG 2026</span><em class="badge violet">BUILT</em></div>
+          <h4>GEMINI AI CHATBOT</h4>
+          <p>A Streamlit assistant on the Gemini API with streamed replies and multi-turn memory.</p>
+          <ul class="tags"><li>Streamlit</li><li>Gemini API</li><li>Python</li></ul>
+          <a class="grimoire" href="https://github.com/rasleenpahuja1351" target="_blank" rel="noopener">OPEN THE GRIMOIRE <span>→</span></a>
+        </article>
+        <article class="frame-card tome reveal" data-tags="web creative">
+          <div class="tome-top"><span class="eyebrow">TOME III · SEP 2026</span><em class="badge green">LIVE</em></div>
+          <h4>PERSONAL PORTFOLIO WEBSITE</h4>
+          <p>A Developer / Creator mode-switch site for my web and design work, built in HTML, CSS and JS on Vercel.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+          <a class="grimoire" href="https://github.com/rasleenpahuja1351" target="_blank" rel="noopener">OPEN THE GRIMOIRE <span>→</span></a>
+        </article>
+        <article class="frame-card tome reveal" data-tags="web creative">
+          <div class="tome-top"><span class="eyebrow">TOME IV · DEC 2026</span><em class="badge violet">IN PROGRESS</em></div>
+          <h4>THE CASTLE PORTFOLIO</h4>
+          <p>Designing a cinematic, story-driven site where each section is a castle room, with Blender 3D scenes.</p>
+          <ul class="tags"><li>Blender</li><li>Figma</li><li>3D</li><li>Storytelling</li></ul>
+          <a class="grimoire" href="#tour" data-enter>WALK THE CASTLE <span>→</span></a>
+        </article>
+        <article class="frame-card tome reveal" data-tags="internship web">
+          <div class="tome-top"><span class="eyebrow">TOME V · INTERNSHIP</span><em class="badge violet">EICT × IIT ROORKEE</em></div>
+          <h4>WEB DEVELOPMENT SUMMER TRAINING INTERN</h4>
+          <p>Trained in full-stack web development with the MERN stack: MongoDB, Express.js, React, Node.js.</p>
+          <ul class="tags"><li>MongoDB</li><li>Express.js</li><li>React</li><li>Node.js</li></ul>
+        </article>
+        <article class="frame-card tome reveal" data-tags="internship creative">
+          <div class="tome-top"><span class="eyebrow">TOME VI · INTERNSHIP</span><em class="badge violet">ACMC</em></div>
+          <h4>CREATOR MANAGEMENT &amp; OUTREACH INTERN</h4>
+          <p>Handled creator management and outreach, coordinating with content creators.</p>
+          <ul class="tags"><li>Creator management</li><li>Outreach</li><li>Coordination</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- CHAMBER 04 · THE POTIONS LAB -->
+    <section id="crafts" class="chamber">
+      <div class="ch-head centered reveal">
+        <span class="eyebrow">CHAMBER 04</span>
+        <h2>THE POTIONS LAB</h2>
+        <span class="ch-quote">“Eight crafts, always brewing.”</span>
+      </div>
+      <div class="potions">
+        <article class="potion reveal"><div><b>IoT</b><em>BREWING</em></div><h5>IOT &amp; EMBEDDED SYSTEMS</h5><p>C · microcontrollers</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>&lt;/&gt;</b><em>BREWING</em></div><h5>WEB DEVELOPMENT</h5><p>React · Node · MongoDB</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>UI</b><em>BREWING</em></div><h5>UI/UX DESIGN</h5><p>Figma</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>▶</b><em>BREWING</em></div><h5>VIDEO EDITING</h5><p>DaVinci Resolve</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>ML</b><em>BREWING</em></div><h5>MACHINE LEARNING</h5><p>TensorFlow · scikit-learn</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>Aa</b><em>BREWING</em></div><h5>GRAPHIC DESIGN</h5><p>Photoshop · Illustrator · Canva</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>◆</b><em>BREWING</em></div><h5>BRANDING &amp; MARKETING</h5><p>Campaigns · outreach</p><span class="bubble"></span></article>
+        <article class="potion reveal"><div><b>3D</b><em>BREWING</em></div><h5>3D &amp; ANIMATION</h5><p>Blender</p><span class="bubble"></span></article>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- CHAMBER 05 · THE TROPHY ROOM -->
+    <section id="experience" class="chamber band">
+      <div class="ch-head reveal">
+        <div><span class="eyebrow">CHAMBER 05</span><h2>THE TROPHY ROOM</h2></div>
+        <span class="ch-sub">— Roles &amp; Leadership</span>
+      </div>
+      <div class="trophies">
+        <article class="frame-card trophy reveal"><span class="medal">I</span><h5>MEDIA &amp; CREATIVITY HEAD</h5><p>Institution's Innovation Council (IIC) · 2025 – Present</p><small>Lead the council's media and creative direction; campaigns that grow outreach and participation.</small></article>
+        <article class="frame-card trophy reveal"><span class="medal">II</span><h5>CORE, MEDIA &amp; TECH</h5><p>LEAD Society · 2026</p><small>Web dev, AI/ML, software, embedded systems and emerging tech.</small></article>
+        <article class="frame-card trophy reveal"><span class="medal">III</span><h5>CORE DESIGNER</h5><p>Fine Arts &amp; Photography Society (FAPS) · 2025 – Present</p><small>Posters and social creatives aligned with event branding.</small></article>
+        <article class="frame-card trophy reveal"><span class="medal">IV</span><h5>CORE DESIGNER</h5><p>Saturnalia · 2026</p><small>On-theme posters and social media creatives.</small></article>
+        <article class="frame-card trophy reveal"><span class="medal">V</span><h5>CORE GRAPHIC DESIGNER</h5><p>Helix, TIET · 2025 – 2026</p><small>Graphics and promotional creatives for events and social media.</small></article>
+      </div>
+      <div class="journey reveal">
+        <div class="j-col">
+          <span class="eyebrow">EDUCATION</span>
+          <article><b>2025 – 2029</b><h5>Thapar Institute of Engineering &amp; Technology, Patiala</h5></article>
+          <article><b>2024</b><h5>Class 12, CBSE Board</h5></article>
+          <article><b>2022</b><h5>Class 10, CBSE Board</h5></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- CHAMBER 07 · THE OWLERY -->
+    <section id="contact" class="chamber">
+      <div class="ch-head reveal">
+        <div><span class="eyebrow">CHAMBER 07</span><h2>THE OWLERY</h2></div>
+        <span class="ch-sub">— Send an Owl</span>
+        <span class="ch-right ch-note">“No owl goes unanswered.”</span>
+      </div>
+      <div class="owlery">
+        <div class="ow-left reveal">
+          <h3>READY TO SUMMON A COLLABORATOR?</h3>
+          <p>Whether it's a poster, a campaign, a website or an embedded build, write to me and an owl will carry it straight to my desk.</p>
+          <ul class="contact-rows">
+            <li><span>PHONE</span><a href="tel:+917906633022">+91-7906633022</a></li>
+            <li><span>EMAIL</span><a href="mailto:rpahuja_be25@gmail.com">rpahuja_be25@gmail.com</a></li>
+            <li><span>LINKEDIN</span><a href="https://www.linkedin.com/in/rasleen-pahuja-38547037a" target="_blank" rel="noopener">linkedin.com/in/rasleen-pahuja-38547037a</a></li>
+            <li><span>GITHUB</span><a href="https://github.com/rasleenpahuja1351" target="_blank" rel="noopener">github.com/rasleenpahuja1351</a></li>
+          </ul>
+        </div>
+        <form class="frame-card owl-form reveal" id="owl-form" novalidate>
+          <label><span>YOUR NAME</span><input name="name" placeholder="Your name" required autocomplete="name" /></label>
+          <label><span>YOUR EMAIL</span><input name="email" type="email" placeholder="you@example.com" required autocomplete="email" /></label>
+          <label class="wide"><span>SUBJECT</span>
+            <select name="subject"><option>Design commission</option><option>Web build</option><option>Collaboration</option><option>Embedded / IoT project</option><option>Just saying hello</option></select></label>
+          <label class="wide"><span>YOUR MESSAGE</span><textarea name="message" rows="5" placeholder="Tell me about the quest…" required></textarea></label>
+          <div class="form-foot wide"><small data-form-note>Replies usually within two days</small><button class="btn-gold" type="submit">SEND THE OWL</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="ft-row">
+      <a class="ft-brand" href="#home" data-nav="home"><span class="crest">R</span><span><b>RASLEEN PAHUJA</b><small>ARS ET INGENIUM</small></span></a>
+      <nav>
+        <a href="#about" data-nav="about">ABOUT</a><a href="#skills" data-nav="skills">SKILLS</a><a href="#projects" data-nav="projects">WORKS</a>
+        <a href="#experience" data-nav="experience">JOURNEY</a><a href="#contact" data-nav="contact">CONTACT</a><a href="#tour" data-enter>REPLAY THE TOUR</a>
+      </nav>
+    </div>
+    <p class="ft-copy">© 2026 Rasleen Pahuja · Designed and built in a moonlit castle</p>
+    <p class="ft-copy ft-credit">Corridor torches: “<a href="https://sketchfab.com/3d-models/manor-torch-09ad1f3d3256404d85f30a738e38db68" target="_blank" rel="noopener">Manor Torch</a>” by RomarovArt, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+  </footer>
+</div>
+
+<!-- ============================================================ TOUR (the castle in 3D) -->
+<div id="tour" aria-hidden="true">
+  <canvas id="castle-canvas" aria-label="The castle, in 3D"></canvas>
+  <canvas class="doorfx" aria-hidden="true"></canvas>
+  <div class="tour-vignette" aria-hidden="true"></div>
+  <div class="cine" aria-live="polite"></div>
+
+  <header class="tour-nav">
+    <a class="tn-brand" href="#home" data-exit="home"><span class="crest">R</span><span><b>RASLEEN PAHUJA</b><small>ARS ET INGENIUM</small></span></a>
+    <nav class="tn-links" aria-label="Tour">
+      <a href="#about" data-goto="1" data-key="about">ABOUT</a>
+      <a href="#works" data-goto="5" data-key="works">WORKS</a>
+      <a href="#skills" data-goto="7" data-key="skills">SKILLS</a>
+      <a href="#journey" data-goto="6" data-key="journey">JOURNEY</a>
+      <a href="#contact" data-goto="8" data-key="contact">CONTACT</a>
+    </nav>
+    <div class="tn-right">
+      <button class="tn-amb" type="button" data-ambience aria-pressed="true"><img src="/img/music_note.svg" alt="" /> AMBIENCE: <b>ON</b></button>
+      <button class="tn-map" type="button" data-map aria-pressed="false">CASTLE MAP</button>
+      <button class="tn-skip" type="button" data-skip>SKIP THE TOUR</button>
+    </div>
+  </header>
+
+  <div id="cards"></div>
+
+  <aside class="rail" aria-hidden="true">
+    <span class="rail-count"><b>01</b> / 08</span>
+    <div class="rail-track"><div class="rail-fill"></div></div>
+    <ol class="rail-stops"></ol>
+  </aside>
+
+  <aside class="minimap" aria-label="Castle map">
+    <canvas width="560" height="560"></canvas>
+    <span class="mm-title">THE CASTLE · YOUR PATH</span>
+  </aside>
+
+  <div class="scroll-hint" aria-hidden="true"><span class="mouse"><i></i></span><span class="sh-text">SCROLL TO WALK ON</span></div>
+
+  <div class="letter-stage" aria-hidden="true">
+    <div class="letter" id="letter"></div>
+  </div>
+
+  <div class="owl-banner" id="owl-banner"></div>
+  <p class="look-hint" aria-hidden="true">DRAG TO LOOK · SCROLL OR W A S D TO WALK · SPACE OR CLICK TO HOLD · PINCH OR CTRL + TO ZOOM</p>
+</div>
+
+<canvas id="owl-canvas" aria-hidden="true"></canvas>
+
+<!-- transition curtain -->
+<div id="curtain" aria-hidden="true">
+  <div class="cur-l"></div><div class="cur-r"></div>
+  <div class="cur-mid"><img src="/img/crest_gold.png" alt="" /><p data-curtain-text>Opening the gates…</p><div class="cur-bar"><i></i></div></div>
+</div>
+<!-- light burst that carries you from the front page into the 3D castle -->
+<div id="flash" aria-hidden="true"></div>
+
+<!-- first load: a counter while the castle loads, then the castle opens out into the front page -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-window"><img src="/img/castle_hero.jpg" alt="" /></div>
+  <div class="pl-top"><span>RASLEEN PAHUJA</span><span>A CREATIVE PORTFOLIO · EST. 2026</span></div>
+  <div class="pl-words"><span>The castle</span><span>awaits</span></div>
+  <div class="pl-count"><b>0</b><i>%</i></div>
+  <div class="pl-bar"><i></i></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>
