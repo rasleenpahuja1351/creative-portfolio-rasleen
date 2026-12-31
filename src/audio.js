@@ -3,8 +3,8 @@
 // whooshes and paper rustles for the owl.
 export class Ambience {
   constructor() {
-    // on whenever the site opens (a visitor's "off" holds for the rest of their visit in this tab)
-    this.on = sessionStorage.getItem('ambience') !== 'off';
+    // off until the visitor switches it on (their choice holds for the rest of their visit in this tab)
+    this.on = sessionStorage.getItem('ambience') === 'on';
     this.ctx = null;
     this.inside = 0;
   }

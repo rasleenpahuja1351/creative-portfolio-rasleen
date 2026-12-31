@@ -1,6 +1,9 @@
+# dependencies and build output
 node_modules/
 dist/
 .vite/
+
+# local environment and editor files
 .env
 .env.*
 *.log
@@ -8,3 +11,7 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Claude Code local settings
+.claude/settings.local.json
+.taste-skill/

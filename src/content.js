@@ -3,8 +3,6 @@
 
 export const EMAIL = 'rpahuja_be25@gmail.com';
 export const LINKS = {
-  phone: '+91-7906633022',
-  tel: 'tel:+917906633022',
   mail: `mailto:${EMAIL}`,
   linkedin: 'https://www.linkedin.com/in/rasleen-pahuja-38547037a',
   github: 'https://github.com/rasleenpahuja1351',
@@ -27,7 +25,7 @@ export const STOPS = [
   {
     marker: 'Entrance hall', label: 'ENTRANCE HALL', nav: 'about',
     html: `
-      <span class="eyebrow">STOP 02 / 08 · THE WAY IN</span>
+      <span class="eyebrow">THE WAY IN</span>
       <h2>WHO I AM</h2>
       <p class="tc-sub">The scroll that opens every door</p>
       <p>Engineering student working across design and technology, with a keen interest in embedded systems, microcontrollers and IoT. I create visual content and campaigns for student organizations and build with Python, machine learning and the MERN stack. Adaptable, collaborative and a fast learner.</p>
@@ -40,7 +38,7 @@ export const STOPS = [
   {
     marker: 'Great Hall', label: 'GREAT HALL', nav: 'about',
     html: `
-      <span class="eyebrow">STOP 03 / 08 · THE HUB</span>
+      <span class="eyebrow">THE HUB</span>
       <h2>WORK EXPERIENCE</h2>
       <p class="tc-sub">Five banners, five crafts</p>
       <ul class="tc-roles">
@@ -55,7 +53,7 @@ export const STOPS = [
     // the clean, candle-lit vaulted chamber past the Branding Chamber passage (no Blender marker: frame given)
     marker: 'Apprentice Chamber', frame: 2156, label: "APPRENTICE'S CHAMBER", nav: 'journey',
     html: `
-      <span class="eyebrow">STOP 04 / 08 · APPRENTICESHIPS</span>
+      <span class="eyebrow">APPRENTICESHIPS</span>
       <h2>INTERNSHIPS</h2>
       <p class="tc-sub">Where the apprentice learned the craft</p>
       <ul class="tc-mem">
@@ -69,21 +67,21 @@ export const STOPS = [
     // after the stop: up the stair and a whole round of the first-floor gallery (see libdetour.js)
     detour: { frame: 3580, len: 8, beat: { title: 'The Upper Gallery' } },
     html: `
-      <span class="eyebrow">STOP 05 / 08 · PROJECTS</span>
+      <span class="eyebrow">PROJECTS</span>
       <h2>SELECTED WORKS</h2>
       <p class="tc-sub">Four tomes on the reading stands</p>
       <ul class="tc-tomes">
-        <li><small>TOME I · NOV 2026</small><b>HAR Monitor</b><em class="badge green">DEPLOYED</em><span>Human activity recognition for factory safety: classifies six worker activities from smartphone sensors to trigger line-safety responses; the deployed model hit 93.5% test accuracy. FastAPI backend, live dashboard on Vercel, team of five.</span></li>
-        <li><small>TOME II · AUG 2026</small><b>Gemini AI Chatbot</b><em class="badge violet">BUILT</em><span>A Streamlit assistant on the Gemini API with streamed replies and multi-turn memory.</span></li>
-        <li><small>TOME III · SEP 2026</small><b>Personal Portfolio Website</b><em class="badge green">LIVE</em><span>A Developer / Creator mode-switch site for my web and design work, built in HTML, CSS and JS on Vercel.</span></li>
-        <li><small>TOME IV · DEC 2026</small><b>The Castle Portfolio</b><em class="badge violet">IN PROGRESS</em><span>Designing a cinematic, story-driven site where each section is a castle room, with Blender 3D scenes.</span></li>
+        <li><small>NOV 2026</small><b>HAR Monitor</b><em class="badge green">DEPLOYED</em><span>Human activity recognition for factory safety: classifies six worker activities from smartphone sensors to trigger line-safety responses; the deployed model hit 93.5% test accuracy. FastAPI backend, live dashboard on Vercel, team of five.</span></li>
+        <li><small>AUG 2026</small><b>Gemini AI Chatbot</b><em class="badge violet">BUILT</em><span>A Streamlit assistant on the Gemini API with streamed replies and multi-turn memory.</span></li>
+        <li><small>SEP 2026</small><b>Personal Portfolio Website</b><em class="badge green">LIVE</em><span>A Developer / Creator mode-switch site for my web and design work, built in HTML, CSS and JS on Vercel.</span></li>
+        <li><small>DEC 2026</small><b>The Castle Portfolio</b><em class="badge violet">IN PROGRESS</em><span>Designing a cinematic, story-driven site where each section is a castle room, with Blender 3D scenes.</span></li>
       </ul>
       <div class="tc-btns"><button class="btn-ghost" data-exit="projects">OPEN THE LIBRARY</button></div>`,
   },
   {
     marker: 'Portrait gallery', label: 'PORTRAIT GALLERY', nav: 'journey',
     html: `
-      <span class="eyebrow">STOP 06 / 08 · ABOUT ME</span>
+      <span class="eyebrow">ABOUT ME</span>
       <h2>EDUCATION</h2>
       <p class="tc-sub">The portraits of my chapters</p>
       <ul class="tc-edu">
@@ -96,7 +94,7 @@ export const STOPS = [
   {
     marker: "Headmaster's Study", label: "HEADMASTER'S STUDY", nav: 'skills',
     html: `
-      <span class="eyebrow">STOP 07 / 08 · SKILLS &amp; TOOLS</span>
+      <span class="eyebrow">SKILLS &amp; TOOLS</span>
       <h2>SKILLS &amp; TECH STACK</h2>
       <p class="tc-sub">The scroll of record</p>
       <div class="tc-group"><small>KEY SKILLS</small>${pills(['IoT &amp; Embedded Systems', 'Web Development', 'UI/UX Design', 'Video Editing', 'Machine Learning', 'Graphic Design', 'Branding &amp; Marketing', '3D &amp; Animation'])}</div>
@@ -133,11 +131,10 @@ export const SCENES = [
 // the contact card the owl delivers
 export const LETTER = `
   <div class="letter-content">
-    <span class="eyebrow">STOP 08 / 08 · CONTACT</span>
+    <span class="eyebrow">CONTACT</span>
     <h2>SEND AN OWL</h2>
     <p class="tc-sub">Owls usually return within two days</p>
     <div class="tc-contact">
-      <a href="${LINKS.tel}"><small>PHONE</small>${LINKS.phone}</a>
       <a href="${LINKS.mail}"><small>EMAIL</small>${EMAIL}</a>
       <a href="${LINKS.linkedin}" target="_blank" rel="noopener"><small>LINKEDIN</small>linkedin.com/in/rasleen-pahuja-38547037a</a>
       <a href="${LINKS.github}" target="_blank" rel="noopener"><small>GITHUB</small>github.com/rasleenpahuja1351</a>
@@ -195,9 +192,6 @@ export const GALLERY_MEMORIES = [
 // round. `face` is the bookshelf they hang on (the direction, in degrees, of its face's normal from the room's
 // middle) and `r` how far that shelf stands from the middle; `video` designs loop on the cloth and in the pop-up.
 export const DESIGNS = [
-  { id: 'oni-samurai', face: 18, r: 12.13, src: '/img/designs/oni-samurai.jpg', w: 985, h: 1422,
-    title: 'Blade & Mask', kind: 'Poster · Anime ink',
-    text: 'A masked swordswoman and a snarling oni, split by one blood-red blade. Black, bone-white and crimson only, with brush-stroke lettering running down the edge like a battle cry.' },
   { id: 'shawn-mendes', face: -18, r: 11.92, src: '/img/designs/shawn-mendes.jpg', w: 914, h: 1600,
     title: 'Shawn Mendes', kind: 'Music poster',
     text: 'Caught mid-song, eyes closed, guitar in hand. Sepia paper texture, a faded vinyl backdrop and bold slab lettering make the music feel loud on a still page.' },

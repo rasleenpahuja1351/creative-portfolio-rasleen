@@ -12,8 +12,9 @@ import { Castle } from './castle.js';
 import { Owl } from './owl.js';
 import { Tour } from './tour.js';
 import { Ambience } from './audio.js';
-import { EMAIL } from './content.js';
+import { EMAIL, DESIGNS } from './content.js';
 import { prep, play, watch } from './motion.js';
+import { initFlow } from './flow.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -49,7 +50,10 @@ function loadCastle() {
   return castlePromise;
 }
 owl.load().catch((e) => console.warn('owl', e));
-(window.requestIdleCallback || ((f) => setTimeout(f, 600)))(() => loadCastle(), { timeout: 1500 });
+// the 3D castle is heavy (~25 MB): it starts loading only when a visitor shows they want it (pointing at,
+// focusing or tapping an "Enter the castle" control, or pressing Enter), never for someone just reading the page
+const intent = (e) => { if (e.target.closest && e.target.closest('[data-enter]')) loadCastle(); };
+['pointerover', 'focusin', 'touchstart'].forEach((t) => document.addEventListener(t, intent, { passive: true }));
 
 // ------------------------------------------------------------------ curtain transitions
 const curtain = $('#curtain');
@@ -172,29 +176,48 @@ function smoothTo(y) {
 
 // sticky nav + active section
 const siteNav = $('.site-nav');
-const sections = ['about', 'skills', 'projects', 'crafts', 'experience', 'contact'].map((id) => document.getElementById(id));
+const sections = ['about', 'skills', 'projects', 'designs', 'experience', 'contact'].map((id) => document.getElementById(id));
 function onScroll() {
   const y = window.scrollY;
   siteNav.classList.toggle('show', y > $('#home').offsetHeight * 0.7);
   let cur = null;
   sections.forEach((s) => { if (s.getBoundingClientRect().top < window.innerHeight * 0.4) cur = s.id; });
-  if (cur === 'crafts') cur = 'skills';
   $$('.sn-links a').forEach((a) => a.classList.toggle('on', a.dataset.nav === cur));
-  // hero parallax
-  const h = $('.hero-castle img');
-  if (y < window.innerHeight * 1.2) {
-    $('.hero-castle').style.transform = `translateY(${y * 0.25}px)`;
-    // the spire cut-out rides with the painting (CSS `translate` stacks on top of its drift animation)
-    const sp = $('.hero-spire');
-    sp.style.translate = `0 ${y * 0.25}px`;
-    $('.hero-copy').style.transform = window.innerWidth > 820 ? `translateY(${y * -0.08}px)` : '';
-    $('.hero-script').style.transform = `translateY(${y * 0.12}px)`;
-    const fade = String(1 - Math.min(0.6, y / 1400));
-    if (h) h.style.opacity = fade;
-    sp.style.opacity = fade;
-  }
+  heroMotion();
+}
+// the castle on the front page: it leans away from the mouse in depth (painting far, title near) and,
+// as you scroll, the camera pushes in toward the castle
+const heroEl = $('#home'), hCastle = $('.hero-castle'), hImg = $('.hero-castle img'), hSpire = $('.hero-spire');
+const hCopy = $('.hero-copy'), hScript = $('.hero-script'), hStars = $('.hero-stars');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+let heroRaf = 0;
+if (!still) addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1;
+  heroMotion();
+}, { passive: true });
+function heroMotion() { if (!heroRaf) heroRaf = requestAnimationFrame(heroFrame); }
+function heroFrame() {
+  heroRaf = 0;
+  const y = scrollY, H = heroEl.offsetHeight;
+  if (y > H * 1.2) return;
+  mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08;
+  const mx = mouse.x, my = mouse.y, wide = innerWidth > 820;
+  const push = still ? 1 : 1 + 0.32 * Math.min(1, y / H) ** 1.3;     // dolly in toward the castle
+  hCastle.style.transform = `translateY(${y * 0.25}px)`;
+  // the painting and its spire cut-out move as one (same pivot, see .hero-spire)
+  hImg.style.translate = `${-mx * 18}px ${-my * 10}px`; hImg.style.scale = push;
+  hSpire.style.translate = `${-mx * 18}px ${y * 0.25 - my * 10}px`; hSpire.style.scale = push;
+  hStars.style.translate = `${-mx * 8}px ${-my * 5}px`;
+  hCopy.style.transform = wide ? `perspective(1100px) translateY(${y * -0.08}px) rotateY(${mx * 4}deg) rotateX(${-my * 3}deg) translate(${mx * 10}px, ${my * 6}px)` : '';
+  hScript.style.transform = `translate(${mx * 24}px, ${y * 0.12 + my * 12}px)`;
+  const fade = String(1 - Math.min(0.6, y / 1400));
+  hImg.style.opacity = fade; hSpire.style.opacity = fade;
+  if (Math.abs(mouse.tx - mx) + Math.abs(mouse.ty - my) > 0.002) heroMotion();   // still easing toward the mouse
 }
 window.addEventListener('scroll', onScroll, { passive: true });
+initFlow();
 onScroll();
 
 // reveal on scroll + counters; blocks fade up when they arrive and fade back out when they leave,
@@ -299,6 +322,28 @@ const preloaded = (location.hash && location.hash !== '#home') ? Promise.resolve
 })();
 
 // ------------------------------------------------------------------ portfolio interactions
+// the design gallery: the same works that hang in the castle's upper gallery
+const gal = $('[data-gallery]');
+gal.innerHTML = DESIGNS.map((d) => `<figure class="work reveal">
+  <a href="${d.src}" target="_blank" rel="noopener" aria-label="${d.title}, open full size">
+    ${d.video ? `<video src="${d.src}" muted loop playsinline preload="none" width="${d.w}" height="${d.h}" aria-label="${d.title}"></video>` : `<img src="${d.src}" alt="${d.title}" loading="lazy" width="${d.w}" height="${d.h}" />`}
+  </a>
+  <figcaption><b>${d.title}</b><span>${d.kind}</span></figcaption>
+</figure>`).join('');
+// the animated poster plays only while it is on screen (and not at all for reduced motion)
+const vio = new IntersectionObserver((ents) => ents.forEach((en) => {
+  if (en.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) en.target.play().catch(() => {}); else en.target.pause();
+}), { threshold: 0.25 });
+$$('video', gal).forEach((v) => vio.observe(v));
+$$('.reveal', gal).forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 0.08}s`; io.observe(el); });
+
+// copy the email address (for visitors whose browser has no mail app set up)
+$$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Press Ctrl+C'; getSelection().selectAllChildren(b.previousElementSibling); }
+  setTimeout(() => { b.textContent = 'Copy'; }, 2200);
+}));
+
 $$('.filters button').forEach((b) => b.addEventListener('click', () => {
   $$('.filters button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
   const f = b.dataset.filter;
@@ -330,7 +375,7 @@ form.addEventListener('submit', (e) => {
   const btn = $('button[type="submit"]', form).getBoundingClientRect();
   owl.dispatch(btn.left + btn.width / 2, btn.top);
   audio.ensure(); audio.whoosh();
-  note.textContent = 'Your owl is on its way · opening your mail…';
+  note.textContent = `Opening your mail app… If nothing opens, write to ${EMAIL}`;
   const body = `${d.message}\n\n— ${d.name} (${d.email})`;
   setTimeout(() => { window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`${d.subject} · from ${d.name}`)}&body=${encodeURIComponent(body)}`; }, 1500);
 });

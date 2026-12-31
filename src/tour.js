@@ -59,7 +59,7 @@ export class Tour {
     this.keys = {};
     this.rush = 0;
     this.gate = { open: true, u: 1 };
-    this.mapOn = window.innerWidth > 820;
+    this.mapOn = false;   // the rail shows the way; the map opens from the top bar
   }
 
   init(data) {
@@ -297,6 +297,7 @@ export class Tour {
       if (!this.active) return;
       if (e.target.closest && e.target.closest('input, textarea, select')) return;
       const k = e.key;
+      if (k === 'Escape' && (this.root.classList.contains('menu-on') || this.root.classList.contains('help-on'))) { this.setMenu(false); this.setHelp(false); return; }
       if (k === 'Escape' && this.memOpen != null) { this.closeMemory(); return; }
       if (k === 'Escape' && this.designs.viewOpen) { this.designs.closeView(); return; }
       if (k === 'Escape' && this.scrolls.cardOpen) return;           // the scroll's own card closes itself
@@ -330,9 +331,12 @@ export class Tour {
       if (e.target.closest('.mem-close')) { this.closeMemory(); return; }
       const x = e.target.closest('.tc-close');
       if (x) { const c = x.closest('.tcard'); this.closedStop = +c.dataset.i; this.showCard(c, false); this.audio && this.audio.paper(); return; }
-      const t = e.target.closest('[data-goto],[data-next],[data-skip],[data-exit],[data-map],[data-send-owl],.rail-stops li');
+      const t = e.target.closest('[data-goto],[data-next],[data-skip],[data-exit],[data-map],[data-send-owl],[data-menu],[data-help],.rail-stops li');
+      if (!e.target.closest('[data-menu]')) this.setMenu(false);
       if (!t) return;
-      if (t.matches('[data-goto]')) { e.preventDefault(); this.goto(+t.dataset.goto); }
+      if (t.matches('[data-menu]')) this.setMenu(t.getAttribute('aria-expanded') !== 'true');
+      else if (t.matches('[data-help]')) this.setHelp(!this.root.classList.contains('help-on'));
+      else if (t.matches('[data-goto]')) { e.preventDefault(); this.goto(+t.dataset.goto); }
       else if (t.matches('.rail-stops li')) this.goto(+t.dataset.i);
       else if (t.matches('[data-next]')) this.next();
       else if (t.matches('[data-skip]')) this.onExit('about');
@@ -340,6 +344,20 @@ export class Tour {
       else if (t.matches('[data-map]')) this.toggleMap();
       else if (t.matches('[data-send-owl]')) this.sendOwl(t);
     });
+  }
+
+  /** the Rooms menu in the top bar (the room links fold into it) */
+  setMenu(on) {
+    const b = this.root.querySelector('[data-menu]');
+    b.setAttribute('aria-expanded', String(on));
+    this.root.classList.toggle('menu-on', on);
+  }
+
+  /** the controls panel under the "?" button */
+  setHelp(on) {
+    clearTimeout(this.helpTimer);
+    this.root.querySelector('[data-help]').setAttribute('aria-expanded', String(on));
+    this.root.classList.toggle('help-on', on);
   }
 
   toggleMap() {
@@ -528,6 +546,12 @@ export class Tour {
     this.gate = fromStart || stop === 0 ? { open: false, u: 0 } : { open: true, u: 1 };
     this.resetOwlery();
     this.setTitle(null);
+    // the controls show once per visit, for a few seconds; after that they live under the "?" button
+    if (!sessionStorage.getItem('help-seen')) {
+      sessionStorage.setItem('help-seen', '1');
+      this.setHelp(true);
+      this.helpTimer = setTimeout(() => this.setHelp(false), 9000);
+    }
     if (fromStart) {
       // establishing shot: drift in from far out to the castle front, then the scroll takes over
       const k0 = this.knots[0];
@@ -662,8 +686,8 @@ export class Tour {
     if (room !== this.galShown) {
       this.galShown = room;
       if (room) this.galHint.innerHTML = '<i aria-hidden="true">✦</i> ' + ROOM_HINTS[room];
-      this.galHint.classList.toggle('on', !!room);
     }
+    this.galHint.classList.toggle('on', !!room && !this.titleEl);   // waits until a room title has faded
     if (!inGal && this.memOpen != null && !this.held) this.closeMemory();
     if (!up && this.designs.viewOpen && !this.held) this.designs.closeView();
     const ht = hint || 'SCROLL TO WALK ON';
