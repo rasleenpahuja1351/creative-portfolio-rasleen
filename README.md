@@ -89,17 +89,6 @@ public/
   resume.pdf, resume.docx
 ```
 
-## Credits
-
-- Owl model: ["Owl Animation Fly"](https://sketchfab.com/3d-models/owl-animation-fly-2d1d4cdd118b4f929c61b13a05909bd4)
-  by [GremorySaiyan](https://sketchfab.com/GremorySaiyan), Sketchfab Standard licence.
-- Torch model: this work is based on ["Manor Torch"](https://sketchfab.com/3d-models/manor-torch-09ad1f3d3256404d85f30a738e38db68)
-  by [RomarovArt](https://sketchfab.com/RomarArt), licensed under
-  [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) (textures downscaled for the web).
-- Fonts: Cinzel, Cormorant Garamond, Inter and Pinyon Script via [Fontsource](https://fontsource.org/) (SIL Open Font License).
-- three.js and Vite: MIT licence.
-- Posters and designs shown in the Upper Gallery are my own fan and study pieces; the films, artists and
-  characters they feature belong to their respective owners.
 
 ## Licence
 
