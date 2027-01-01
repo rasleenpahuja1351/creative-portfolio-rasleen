@@ -90,7 +90,3 @@ public/
 ```
 
 
-## Licence
-
-The code is shared for viewing and learning. The castle, the writing, the photographs, the designs and the résumé
-are personal work: © 2026 Rasleen Pahuja, all rights reserved. Please don't reuse them without asking.
